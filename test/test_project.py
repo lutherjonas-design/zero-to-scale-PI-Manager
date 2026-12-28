@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from manager.service.project.project import Lifecycle, ProjectApps
+from manager.services.project.project import Lifecycle, ProjectApps
 
 
 def test_list_project_returns_immediate_directories_with_service_yml(

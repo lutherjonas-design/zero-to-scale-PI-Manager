@@ -2,7 +2,7 @@
 from abc import ABC, abstractmethod
 from pydantic import BaseModel # pyright: ignore[reportMissingImports]
 
-from manager.discovery.decorator import discovery_selector_namespace, discovery_method_tags
+from manager.core.discovery.decorator import discovery_selector_namespace, discovery_method_tags
 # ---------- Socket ----------
 class SocketServerInterface(ABC):
     @abstractmethod

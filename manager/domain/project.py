@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-from manager.interfaces import ServiceActionInterface, ServiceStatusSchema, ServiceListProjectSchema
+from manager.core.interfaces import ServiceActionInterface, ServiceStatusSchema, ServiceListProjectSchema
 
-class ProjectService(ServiceActionInterface):
-    def __init__(self,REPO_PATH):
-        self.REPO_PATH = REPO_PATH
+class ProjectDomain(ServiceActionInterface):
+    def __init__(self):
+        #self.REPO_PATH = REPO_PATH
+        pass
 
     def get_status(self, payload: ServiceStatusSchema) -> dict:
         # Hier nutzen wir das saubere, validierte Pydantic-Objekt

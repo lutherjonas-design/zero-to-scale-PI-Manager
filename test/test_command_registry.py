@@ -3,7 +3,7 @@ import pytest  #pyright: ignore[reportMissingImports]
 from unittest.mock import Mock
 from pydantic import BaseModel, ValidationError
 
-from manager.registry.command_registry import CommandRegistry
+from manager.core.registry.command_registry import CommandRegistry
 
 class DummyUserSchema(BaseModel):
     username: str

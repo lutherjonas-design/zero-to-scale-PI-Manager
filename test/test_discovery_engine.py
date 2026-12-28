@@ -3,8 +3,8 @@ from abc import ABC, abstractmethod
 from typing import Type
 from pydantic import BaseModel
 
-from manager.discovery.engine import DiscoverEngine
-from manager.discovery.decorator import discovery_method_tags, discovery_selector_namespace
+from manager.core.discovery.engine import DiscoverEngine
+from manager.core.discovery.decorator import discovery_method_tags, discovery_selector_namespace
 
 # Angenommen, diese Klassen kommen aus deinem Code:
 class PotentialMethod:

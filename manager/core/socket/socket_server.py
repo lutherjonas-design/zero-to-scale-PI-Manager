@@ -1,7 +1,7 @@
 import socket, os, threading, logging
 from pydantic import ValidationError
 
-from manager.interfaces import SocketServerInterface
+from manager.core.interfaces import SocketServerInterface
 # the following depends on the shared folder and needs to be
 # coppied into manager and commandline. 
 from manager.socket_communication import SOCKET_PATH, write_message, read_message # pyright: ignore[reportMissingImports]
