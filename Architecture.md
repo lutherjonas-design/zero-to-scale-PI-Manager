@@ -1,6 +1,6 @@
 # Command Registry / Outside Input
 **Input Schema:**
-{path:str, action:str, payload:[OPTIONAL]}
+{domain:str, command:str, payload:[OPTIONAL]}
 **Registry tagging in Interfaces:**
 * system: everything that is directly on the PI, like the CLI or hooks from the bare Repos
 * internal: communication between selector components, i.e. no direct interaction to the outside. An example would be a backup triggered in the health block, needing to tell the Service to prepare for the task and to pause it tasks

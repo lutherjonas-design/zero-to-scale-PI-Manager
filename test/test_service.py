@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import pytest #pyright: ignore[reportMissingImports]
 
-from manager.core.interfaces import ServiceStatusSchema, ServiceListProjectSchema
+from manager.core.interfaces.project import ServiceStatusSchema, ServiceListProjectSchema
 from manager.domain.project import ProjectService  # Angenommen, es liegt in services.py
 
 @pytest.fixture

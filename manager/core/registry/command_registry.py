@@ -6,21 +6,22 @@ class CommandRegistry:
     def list_commands(self):
         return [command.__name__ for command, _ in self.registry.values()]
 
-    def add(self,keyPath:str,keyAction:str,function, schema=None):
-        if not (keyPath and keyAction and function):
-            raise KeyError("Path, Action und Funktion müssen angegeben werden.")
-        self.registry[str(keyPath),str(keyAction)] = (function,schema)
+    def add(self,key_domain:str,key_command:str,function, schema=None):
+        if not (key_domain and key_command and function):
+            raise KeyError("Domain, Command and function need to be given")
+        self.registry[str(key_domain),str(key_command)] = (function,schema)
 
-    def execute(self,keyPath:str,keyAction:str,payload: dict):
-        if (str(keyPath),str(keyAction)) not in self.registry:
-            raise KeyError(f"Command path:'{keyPath}', action:'{keyAction}' not registered")
+    def execute(self,key_domain:str,key_command:str,payload: dict | None):
+        if (str(key_domain),str(key_command)) not in self.registry:
+            raise KeyError(f"Command path:'{key_domain}', action:'{key_command}' not registered")
         
-        command,schema = self.registry[str(keyPath),str(keyAction)]
+        command,schema = self.registry[str(key_domain),str(key_command)]
 
         if not schema:
             if payload:
-                raise ValueError(f"invalid input for command path:'{keyPath}', action:'{keyAction}'")
+                raise ValueError(f"invalid input for domain path:'{key_domain}', command:'{key_command}'")
             return command()
-        
+
+        payload = payload or {}
         validated_data = schema(**payload)
         return command(validated_data)

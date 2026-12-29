@@ -16,55 +16,61 @@ def command_parse():
     parser = argparse.ArgumentParser(prog="pi-manager"
         ,description="CLI to interact with custom deployment and management Tool of Dockers"
     )
-    paths = parser.add_subparsers(dest="path")
-    service = paths.add_parser("service"
-        ,aliases=["s"]
-        ,help="Controls the projects and dockers running on the PI"
+    domain = parser.add_subparsers(dest="domain")
+    project = domain.add_parser("project"
+        ,aliases=["p"]
+        ,help="Controls the projects/git repositories running on the PI"
     )
-    health = paths.add_parser("health"
-        ,aliases=["h"]
-        ,help="Controls the Hardware side like stats, backups and notifcation"
+    network = domain.add_parser("network"
+        ,aliases=["n","net"]
+        ,help="Controls traefik, Router on a Stick, tailscale, ..."
     )
-
-    # service path
-    service_actions = service.add_subparsers(dest="action")
+    system = domain.add_parser("system"
+            ,aliases=["s","sys"]
+            ,help="Controls the Hardware side like stats, backups and notifcation"
+        )
+    
+    # service domain
+    project_command = project.add_subparsers(dest="command")
     # list
-    list_cmd = service_actions.add_parser("list", help="list all builds")
+    list_cmd = project_command.add_parser("list", help="list all builds")
     list_cmd.add_argument("-f","--filter", choices=["awake","sleep","down"], help="filter the list, depending on given option")
     # status
-    service_status = service_actions.add_parser("status", help="show status of project")
-    service_status.add_argument("target", help="project name")
+    project_status = project_command.add_parser("status", help="show status of project")
+    project_status.add_argument("target", help="project name")
     # build
-    build = service_actions.add_parser("build", help="enqueue build + start project")
+    build = project_command.add_parser("build", help="enqueue build + start project")
     build.add_argument("target", help="project name")
     # start
-    start = service_actions.add_parser("start", help="start up project")
+    start = project_command.add_parser("start", help="start up project")
     start.add_argument("target", help="project name")
     # stop
-    stop = service_actions.add_parser("stop", help="stop running project")
+    stop = project_command.add_parser("stop", help="stop running project")
     stop.add_argument("target", help="project name")
     # sleep
-    sleep = service_actions.add_parser("sleep", help="let project sleep (i.e. still in memory)")
+    sleep = project_command.add_parser("sleep", help="let project sleep (i.e. still in memory)")
     sleep.add_argument("target", help="project name")
     sleep.add_argument("-t","--timer", type=positive_int, help="sets the timer to x seconds till sleep")
     # wake
-    wake = service_actions.add_parser("wake", help="let project wake (only if put to sleep)")
+    wake = project_command.add_parser("wake", help="let project wake (only if put to sleep)")
     wake.add_argument("target", help="project name")
 
-    # health path
-    health_action= health.add_subparsers(dest="action")
+    # system domain
+    system_command= system.add_subparsers(dest="command")
     # status
-    health_status = health_action.add_parser("status", help="gives the status of the PI-Manager")
+    system_status = system_command.add_parser("status", help="gives the status of the PI-Manager")
+
+    # network domain
 
     return parser
 
 def build_payload(args) -> dict:
-    PATH_ALIASES = {"s": "service", "serv": "service", "h": "health"}
+    DOMAIN_ALIASES = {"p": "project", "s": "system", "sys": "system", "n": "network", "net":"network"}
 
-    path = PATH_ALIASES.get(args.path, args.path)
-    cargo = {"selector": path, "action": args.action}
+    domain = DOMAIN_ALIASES.get(args.path, args.path)
+    cargo = {"domain": domain, "command": args.command}
 
-    ROUTING_KEYS = ["path","action"] # sort out the routing/selecting Part of the command.
+    ROUTING_KEYS = ["domain","command"] # sort out the routing/selecting Part of the command.
     cargo["payload"] = {
         k: v for k, v in vars(args).items() 
         if k not in ROUTING_KEYS and v
@@ -87,10 +93,10 @@ def main(argv=None) -> int:
     parser = command_parse()
     args = parser.parse_args(argv)
 
-    if args.path is None:
-        args.path, args.action = "health", "status"
+    if args.domain is None:
+        args.domain, args.command = "project", "status"
     elif args.action is None:
-        args.action = "status"
+        args.command = "status"
 
     payload = build_payload(args)
 

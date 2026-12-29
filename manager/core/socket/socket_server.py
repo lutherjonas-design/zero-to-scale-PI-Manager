@@ -1,10 +1,10 @@
 import socket, os, threading, logging
 from pydantic import ValidationError
 
-from manager.core.interfaces import SocketServerInterface
+from manager.core.interfaces.socket import SocketServerInterface
 # the following depends on the shared folder and needs to be
 # coppied into manager and commandline. 
-from manager.socket_communication import SOCKET_PATH, write_message, read_message # pyright: ignore[reportMissingImports]
+from manager.core.socket.socket_communication import SOCKET_PATH, write_message, read_message # pyright: ignore[reportMissingImports]
 
 logger = logging.getLogger(__name__)
 
@@ -24,24 +24,24 @@ class UnixSocketServer(SocketServerInterface):
                 logger.warning("Socket request: empty message")
                 return
             try:
-                response = self.command_handler.execute(data["selector"],data["action"],data.get("payload",None))
+                response = self.command_handler.execute(data["domain"],data["command"],data.get("payload",None))
             
             except KeyError as e:
-                logger.warning(f"Command not found: {data['selector']} {data['action']}")
+                logger.warning(f"Command not found: {data['domain']} {data['command']}")
                 response = {"error": "not_found", "message": str(e)}
 
             except ValidationError as e:
                 # Passiert, wenn die Payload da ist, aber nicht zum Pydantic-Schema passt
-                logger.warning(f"validation error for: {data['selector']} {data['action']}:")
+                logger.warning(f"validation error for: {data['domain']} {data['command']}:")
                 logger.warning(e.json(indent=2))  # Zeigt dir exakt, welches Feld fehlt oder falsch ist
                 response = {"error": "bad_request", "details": e.errors()}
 
             write_message(conn, response)
-            logger.info("Socket response sent for: %s", data.get("selector", "None"))
+            logger.info("Socket response sent for: %s", data.get("domain", "None"))
 
         finally:
-            selector = data["selector"] if data else None
-            print(f"Socket request: {selector if selector else 'None'}")
+            domain = data["domain"] if data else None
+            logger.info(f"Socket request: {domain if domain else 'None'}")
             conn.close()
 
     def _listen_loop(self):

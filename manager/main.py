@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI #pyright: ignore[reportMissingImports]
 import logging
 
-import manager.core.interfaces as CommandInterfaces
+import manager.core.interfaces.project as CommandInterfaces
 
 from manager.core.socket.socket_server import UnixSocketServer
 from manager.core.registry.command_registry import CommandRegistry

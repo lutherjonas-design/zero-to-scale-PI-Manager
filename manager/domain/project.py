@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-from manager.core.interfaces import ServiceActionInterface, ServiceStatusSchema, ServiceListProjectSchema
+from manager.core.interfaces.project import ServiceActionInterface, ServiceStatusSchema, ServiceListProjectSchema
 
 class ProjectDomain(ServiceActionInterface):
     def __init__(self):
