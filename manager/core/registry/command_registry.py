@@ -4,7 +4,10 @@ class CommandRegistry:
         self.registry = {}
 
     def list_commands(self):
-        return [command.__name__ for command, _ in self.registry.values()]
+        return [
+        f"({domain}, {command}) -> {func.__name__}"
+        for (domain, command), (func, _) in self.registry.items()
+    ]
 
     def add(self,key_domain:str,key_command:str,function, schema=None):
         if not (key_domain and key_command and function):
@@ -13,13 +16,13 @@ class CommandRegistry:
 
     def execute(self,key_domain:str,key_command:str,payload: dict | None):
         if (str(key_domain),str(key_command)) not in self.registry:
-            raise KeyError(f"Command path:'{key_domain}', action:'{key_command}' not registered")
+            raise KeyError(f"Domain:'{key_domain}', Command:'{key_command}' not registered")
         
         command,schema = self.registry[str(key_domain),str(key_command)]
 
         if not schema:
             if payload:
-                raise ValueError(f"invalid input for domain path:'{key_domain}', command:'{key_command}'")
+                raise ValueError(f"invalid input for domain:'{key_domain}', command:'{key_command}'")
             return command()
 
         payload = payload or {}

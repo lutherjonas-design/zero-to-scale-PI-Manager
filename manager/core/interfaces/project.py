@@ -16,7 +16,7 @@ class ProjectStatusSchema(ProjectBaseSchema):
 class ProjectListSchema(ProjectBaseSchema):
     filter: str | None = None
 
-@discovery_selector_namespace("Project")
+@discovery_selector_namespace("project")
 class ProjectDomainInterface(ABC):
     @discovery_method_tags("status",["system","public"])
     @abstractmethod

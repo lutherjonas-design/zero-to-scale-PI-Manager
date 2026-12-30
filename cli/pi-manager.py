@@ -67,7 +67,7 @@ def command_parse():
 def build_payload(args) -> dict:
     DOMAIN_ALIASES = {"p": "project", "s": "system", "sys": "system", "n": "network", "net":"network"}
 
-    domain = DOMAIN_ALIASES.get(args.path, args.path)
+    domain = DOMAIN_ALIASES.get(args.domain, args.domain)
     cargo = {"domain": domain, "command": args.command}
 
     ROUTING_KEYS = ["domain","command"] # sort out the routing/selecting Part of the command.
@@ -95,7 +95,7 @@ def main(argv=None) -> int:
 
     if args.domain is None:
         args.domain, args.command = "project", "status"
-    elif args.action is None:
+    elif args.command is None:
         args.command = "status"
 
     payload = build_payload(args)

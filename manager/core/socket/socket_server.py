@@ -6,7 +6,7 @@ from manager.core.interfaces.socket import SocketServerInterface
 # coppied into manager and commandline. 
 from manager.core.socket.socket_communication import SOCKET_PATH, write_message, read_message # pyright: ignore[reportMissingImports]
 
-logger = logging.getLogger(__name__)
+logger = logging.getLogger("socket_server")
 
 class UnixSocketServer(SocketServerInterface):
     def __init__(self,command_handler):

@@ -10,4 +10,3 @@ class SocketServerInterface(ABC):
     def stop(self) -> None:
         """Stops the Server and cleans up."""
         pass
-y

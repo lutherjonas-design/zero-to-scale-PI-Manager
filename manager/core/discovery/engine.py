@@ -78,8 +78,8 @@ class DiscoverEngine():
             for registry_zone in command.registries:
                 if registry_zone in self.registries:
                     self.registries[registry_zone].add(
-                        keyPath=command.selector,
-                        keyAction=command.action,
+                        key_domain=command.selector,
+                        key_command=command.action,
                         function=actual_function,
                         schema=command.schema,
                     )

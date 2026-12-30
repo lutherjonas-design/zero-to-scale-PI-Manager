@@ -12,10 +12,15 @@ class SystemBaseSchema(BaseModel):
 class SystemStatusSchema(SystemBaseSchema):
     target: str
 
-@discovery_selector_namespace("System")
+@discovery_selector_namespace("system")
 class SystemDomainInterface(ABC):
     @discovery_method_tags("temp",["system","public"])
     @abstractmethod
     def get_temps(self) -> dict:
         """give a list of all projects"""
+        pass
+    @discovery_method_tags("usage",["system"])
+    @abstractmethod
+    def get_usage(self) -> dict:
+        "give mem, CPU and Network usage at this moment"
         pass

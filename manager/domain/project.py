@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-from manager.core.interfaces.project import ServiceActionInterface, ServiceStatusSchema, ServiceListProjectSchema
+from manager.core.interfaces.project import ProjectDomainInterface, ProjectStatusSchema, ProjectListSchema
 
-class ProjectDomain(ServiceActionInterface):
+class ProjectDomain(ProjectDomainInterface):
     def __init__(self):
         #self.REPO_PATH = REPO_PATH
         pass
 
-    def get_status(self, payload: ServiceStatusSchema) -> dict:
+    def get_status(self, payload: ProjectStatusSchema) -> dict:
         # Hier nutzen wir das saubere, validierte Pydantic-Objekt
         return {"status": f"Das Projekt '{payload.target}' läuft stabil (Statische Antwort)"}
 
-    def list_projects(self, payload: ServiceListProjectSchema) -> dict:
+    def list_projects(self, payload: ProjectListSchema) -> dict:
         return {"projects": ["1","2","3"]}
