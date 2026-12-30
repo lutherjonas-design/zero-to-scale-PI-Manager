@@ -3,23 +3,26 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI #pyright: ignore[reportMissingImports]
 import logging
 
-import manager.core.interfaces as CommandInterfaces
-
-from manager.core.socket.socket_server import UnixSocketServer
-from manager.core.registry.command_registry import CommandRegistry
-from manager.domain.project import ProjectDomain
 from manager.core.discovery.engine import DiscoverEngine
+from manager.core import interfaces
+from manager.core.registry.command_registry import CommandRegistry
+from manager.core.socket.socket_server import UnixSocketServer
+
+from manager.domain.project import ProjectDomain
+from manager.services.apps import AppsInterface
+
 
 logging.basicConfig(level=logging.INFO)
 logger_lifespan = logging.getLogger("lifespan")
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    service_handler = ProjectDomain()
+    app_service = AppsInterface("")
+    project_handler = ProjectDomain()
 
     public_command_registry,system_command_registry = CommandRegistry(), CommandRegistry()
     auto_discovery = DiscoverEngine({"public":public_command_registry,"system":system_command_registry})
-    auto_discovery.fill_command_registry(CommandInterfaces, [service_handler])
+    auto_discovery.fill_command_registry(interfaces, [project_handler])
     logger_lifespan.info(system_command_registry.list_commands())
 
     socket_handler = UnixSocketServer(command_handler = system_command_registry)

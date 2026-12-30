@@ -4,7 +4,6 @@ from pydantic import BaseModel # pyright: ignore[reportMissingImports]
 
 from manager.core.discovery.decorator import discovery_selector_namespace, discovery_method_tags
 
-# ---------- Domain ----------
 
 class NetworkBaseSchema(BaseModel):
     #model_config = ConfigDict(extra="forbid")

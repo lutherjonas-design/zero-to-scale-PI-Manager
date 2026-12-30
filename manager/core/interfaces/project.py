@@ -4,7 +4,6 @@ from pydantic import BaseModel # pyright: ignore[reportMissingImports]
 
 from manager.core.discovery.decorator import discovery_selector_namespace, discovery_method_tags
 
-# ---------- Domain ----------
 
 class ProjectBaseSchema(BaseModel):
     #model_config = ConfigDict(extra="forbid")
@@ -15,6 +14,7 @@ class ProjectStatusSchema(ProjectBaseSchema):
 
 class ProjectListSchema(ProjectBaseSchema):
     filter: str | None = None
+
 
 @discovery_selector_namespace("project")
 class ProjectDomainInterface(ABC):
