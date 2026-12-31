@@ -5,7 +5,7 @@ import pytest
 import yaml
 
 from manager.core.interfaces.apps import Lifecycle
-from manager.services.apps import ProjectApps, ServiceSchemaMigrator
+from manager.services.apps import ServiceApps, ServiceSchemaMigrator
 
 
 def create_app(root: Path, folder_name: str, yaml_content: str) -> Path:
@@ -22,14 +22,14 @@ class TestListApps:
         (tmp_path / "empty-folder").mkdir()
         create_app(tmp_path / "nested", "sub-app", "name: sub-app\n")
 
-        assert ProjectApps(tmp_path).list_apps() == ["web"]
+        assert ServiceApps(tmp_path).list_apps() == ["web"]
 
 
 class TestAppInfo:
     def test_reads_valid_config(self, tmp_path: Path) -> None:
         create_app(tmp_path, "my-app", "schema_version: 1\nlife_cycle: sleep\n")
 
-        app = ProjectApps(tmp_path).app_info("my-app")
+        app = ServiceApps(tmp_path).app_info("my-app")
 
         assert app.name == "my-app"
         assert app.life_cycle == Lifecycle.SLEEP
@@ -38,10 +38,10 @@ class TestAppInfo:
         create_app(tmp_path / "nested", "sub-app", "name: sub-app\n")
 
         with pytest.raises(ValueError, match="immediate subdirectory"):
-            ProjectApps(tmp_path).app_info("nested/sub-app")
+            ServiceApps(tmp_path).app_info("nested/sub-app")
 
         with pytest.raises(ValueError, match="immediate subdirectory"):
-            ProjectApps(tmp_path).app_info("../outside")
+            ServiceApps(tmp_path).app_info("../outside")
 
 
 class TestSchemaMigration:
@@ -62,7 +62,7 @@ class TestSchemaMigration:
             "name: api\nDependencies: [db]\nlifecycle: always_on\n",
         )
 
-        ProjectApps(tmp_path).app_info("api")
+        ServiceApps(tmp_path).app_info("api")
 
         saved_yaml = yaml.safe_load((app_dir / "service.yml").read_text(encoding="utf-8"))
         assert saved_yaml["schema_version"] == 1
@@ -72,4 +72,4 @@ class TestSchemaMigration:
         create_app(tmp_path, "api", "schema_version: 99\nname: api\n")
 
         with pytest.raises(ValueError, match="Unsupported schema_version"):
-            ProjectApps(tmp_path).app_info("api")
+            ServiceApps(tmp_path).app_info("api")

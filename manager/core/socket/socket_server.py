@@ -37,7 +37,6 @@ class UnixSocketServer(SocketServerInterface):
                 response = {"error": "bad_request", "details": e.errors()}
 
             write_message(conn, response)
-            logger.info("Socket response sent for: %s", data.get("domain", "None"))
 
         finally:
             domain = data["domain"] if data else None

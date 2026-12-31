@@ -12,6 +12,7 @@ class ServiceTag(str, Enum):
     BACKEND = "backend"
     DB = "db"
     WORKER = "worker"
+    FASTAPI = "fastapi"
 
 
 class Lifecycle(str, Enum):
@@ -24,7 +25,7 @@ class AppConfig(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     schema_version: Literal[1] = 1
-    name: str = Field(..., min_length=1, pattern=r"^[a-z0-9-]+$")
+    name: str = Field(..., min_length=1, pattern=r"^[a-z0-9_-]+$")
     tags: list[ServiceTag] = Field(default_factory=list)
     life_cycle: Lifecycle = Lifecycle.SLEEP
     dev: list[Literal["hot_reload", "debug_logs", "expose_ports"]] = Field(default_factory=list)

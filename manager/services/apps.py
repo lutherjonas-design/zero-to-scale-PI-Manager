@@ -41,7 +41,7 @@ class ServiceSchemaMigrator:
         return upgraded, was_migrated
 
 
-class ProjectApps(AppsInterface):
+class ServiceApps(AppsInterface):
     def __init__(self, path: str | Path) -> None:
         self.path = Path(path).resolve()
 

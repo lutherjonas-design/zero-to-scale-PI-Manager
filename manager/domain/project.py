@@ -2,13 +2,14 @@
 from manager.core.interfaces.project import ProjectDomainInterface, ProjectStatusSchema, ProjectListSchema
 
 class ProjectDomain(ProjectDomainInterface):
-    def __init__(self):
-        #self.REPO_PATH = REPO_PATH
+    def __init__(self,service_apps):
+        self.service_apps = service_apps
         pass
 
     def get_status(self, payload: ProjectStatusSchema) -> dict:
-        # Hier nutzen wir das saubere, validierte Pydantic-Objekt
-        return {"status": f"Das Projekt '{payload.target}' läuft stabil (Statische Antwort)"}
+        data = self.service_apps.app_info(payload.target)
+        return {"project":payload.target,"data":data}
 
     def list_projects(self, payload: ProjectListSchema) -> dict:
-        return {"projects": ["1","2","3"]}
+        projects = self.service_apps.list_apps()
+        return {"projects": projects}
